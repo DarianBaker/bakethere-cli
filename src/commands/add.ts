@@ -7,7 +7,7 @@ import {
   log,
   isCancel,
 } from "@clack/prompts";
-import { join, resolve } from "path";
+import { join, relative, resolve } from "path";
 import { mkdirSync } from "fs";
 import { registry, categories } from "../registry";
 import { infra } from "../registry/infra";
@@ -79,6 +79,10 @@ export const addCommand = new Command("add")
 
     // ── 2. Prompt if no components given ─────────────────────────────────────
     let selectedNames = componentArgs;
+    if (selectedNames.length === 0 && options.yes) {
+      log.error("Specify component names when using --yes. Example: bakethere add button card");
+      process.exit(1);
+    }
     if (selectedNames.length === 0) {
       const allOptions = Object.entries(categories).flatMap(([cat, names]) =>
         names.map((n) => ({ value: n, label: n, hint: cat }))
@@ -159,7 +163,7 @@ export const addCommand = new Command("add")
       const results = copyFiles(rewritten, componentsDir, { overwrite: options.overwrite });
 
       for (const r of results) {
-        const rel = r.path.replace(cwd + "\\", "").replace(cwd + "/", "");
+        const rel = relative(cwd, r.path);
         if (r.error) {
           log.error(`Failed to write ${rel}: ${r.error}`);
           hasErrors = true;

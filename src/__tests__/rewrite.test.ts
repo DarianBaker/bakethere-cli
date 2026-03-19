@@ -38,6 +38,22 @@ describe("rewriteImports", () => {
     expect(result).toBe(`import { cn } from "~/lib/utils";`);
   });
 
+  it("rewrites ../../types to componentsAlias/BakeThereProvider (BtTheme is inlined there)", () => {
+    const input = `import type { BtTheme } from "../../types";`;
+    const result = rewriteImports(input, baseConfig);
+    expect(result).toBe(
+      `import type { BtTheme } from "@/components/ui/BakeThereProvider";`
+    );
+  });
+
+  it("rewrites ../types to componentsAlias/BakeThereProvider", () => {
+    const input = `import type { BtBaseProps } from "../types";`;
+    const result = rewriteImports(input, baseConfig);
+    expect(result).toBe(
+      `import type { BtBaseProps } from "@/components/ui/BakeThereProvider";`
+    );
+  });
+
   it("rewrites any ../../<subpath> to componentsAlias/<LastSegmentPascalCase>", () => {
     const input = `import { Button } from "../../primitives/button";`;
     const result = rewriteImports(input, baseConfig);

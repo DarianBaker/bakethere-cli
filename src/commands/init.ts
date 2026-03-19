@@ -68,10 +68,16 @@ export const initCommand = new Command("init")
     };
 
     // Write config
-    const s = spinner();
-    s.start("Writing bakethere.json");
-    writeConfig(cwd, config);
-    s.stop("bakethere.json created");
+    const s1 = spinner();
+    s1.start("Writing bakethere.json");
+    try {
+      writeConfig(cwd, config);
+    } catch (err) {
+      s1.stop("Failed to write bakethere.json");
+      log.error(String(err));
+      process.exit(1);
+    }
+    s1.stop("bakethere.json created");
 
     // Copy infra files
     mkdirSync(join(cwd, stylesDir), { recursive: true });
@@ -82,19 +88,34 @@ export const initCommand = new Command("init")
     const utilsFiles = detected.hasUtils ? [] : [infra.utils];
     const utilsDir = detected.hasSrcDir ? "src/lib" : "lib";
 
-    s.start("Copying infrastructure files");
-    copyFiles(stylesFiles, join(cwd, stylesDir));
-    copyFiles(componentFiles, join(cwd, componentsDir));
-    if (utilsFiles.length > 0) {
-      mkdirSync(join(cwd, utilsDir), { recursive: true });
-      copyFiles(utilsFiles, join(cwd, utilsDir));
+    const s2 = spinner();
+    s2.start("Copying infrastructure files");
+    let infraErrors = false;
+    const allInfraResults = [
+      ...copyFiles(stylesFiles, join(cwd, stylesDir)),
+      ...copyFiles(componentFiles, join(cwd, componentsDir)),
+      ...(utilsFiles.length > 0
+        ? (() => { mkdirSync(join(cwd, utilsDir), { recursive: true }); return copyFiles(utilsFiles, join(cwd, utilsDir)); })()
+        : []),
+    ];
+    s2.stop("Infrastructure files copied");
+
+    for (const r of allInfraResults) {
+      if (r.error) {
+        log.error(`Failed to write ${r.path}: ${r.error}`);
+        infraErrors = true;
+      }
     }
-    s.stop("Infrastructure files copied");
+
+    if (infraErrors) {
+      outro("Done with errors. Some infrastructure files may not have been written.");
+      process.exit(1);
+    }
 
     outro(`Done! Next steps:
   1. Add to your globals.css:
-       @import './${stylesDir}/bakethere-tokens.css';
-       @import './${stylesDir}/bakethere-globals.css';
+       @import '${stylesDir}/bakethere-tokens.css';
+       @import '${stylesDir}/bakethere-globals.css';
   2. Wrap your app in <BakeThereProvider> from '${componentsAlias}/BakeThereProvider'
   3. Run 'bakethere add <component>' to add components`);
   });
