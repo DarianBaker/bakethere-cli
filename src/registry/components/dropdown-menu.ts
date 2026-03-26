@@ -7,6 +7,50 @@ export const dropdownMenu: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "trigger only (closed)",
+      html: `<div class="relative inline-block">
+  <button
+    type="button"
+    aria-haspopup="true"
+    aria-expanded="false"
+    class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none"
+  >
+    Options
+  </button>
+</div>`,
+    },
+    {
+      name: "open panel with items",
+      html: `<div class="relative inline-block">
+  <button
+    type="button"
+    aria-haspopup="true"
+    aria-expanded="true"
+    class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none"
+  >
+    Options
+  </button>
+  <div
+    role="menu"
+    aria-orientation="vertical"
+    class="absolute z-50 mt-1 min-w-[160px] rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] bg-[var(--bt-bg-elevated)] shadow-[var(--bt-shadow-md)] py-1 left-0"
+  >
+    <button type="button" role="menuitem" class="w-full flex items-center px-3 py-2 text-sm text-left focus-visible:outline-none focus-visible:bg-[var(--bt-hover-bg)] hover:bg-[var(--bt-hover-bg)] transition-colors text-[var(--bt-text-primary)]">
+      Edit
+    </button>
+    <button type="button" role="menuitem" class="w-full flex items-center px-3 py-2 text-sm text-left focus-visible:outline-none focus-visible:bg-[var(--bt-hover-bg)] hover:bg-[var(--bt-hover-bg)] transition-colors text-[var(--bt-text-primary)]">
+      Duplicate
+    </button>
+    <div role="separator" class="my-1 h-px bg-[var(--bt-border)]"></div>
+    <button type="button" role="menuitem" class="w-full flex items-center px-3 py-2 text-sm text-left focus-visible:outline-none focus-visible:bg-[var(--bt-hover-bg)] hover:bg-[var(--bt-hover-bg)] transition-colors text-[var(--bt-destructive)] hover:bg-[var(--bt-destructive-bg)]">
+      Delete
+    </button>
+  </div>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "DropdownMenu.tsx",

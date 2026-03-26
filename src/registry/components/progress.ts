@@ -86,4 +86,24 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "25%",
+      html: `<div role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" class="w-full rounded-full bg-[var(--bt-border)] overflow-hidden h-2">
+  <div style="width: 25%; background: var(--bt-accent); height: 100%; border-radius: inherit; transition: width 0.3s ease;"></div>
+</div>`,
+    },
+    {
+      name: "75%",
+      html: `<div role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" class="w-full rounded-full bg-[var(--bt-border)] overflow-hidden h-2">
+  <div style="width: 75%; background: var(--bt-accent); height: 100%; border-radius: inherit; transition: width 0.3s ease;"></div>
+</div>`,
+    },
+    {
+      name: "indeterminate",
+      html: `<div role="progressbar" aria-valuemin="0" aria-valuemax="100" class="w-full rounded-full bg-[var(--bt-border)] overflow-hidden h-2">
+  <div style="width: 50%; background: var(--bt-accent); height: 100%; border-radius: inherit; animation: bt-progress-indeterminate 1.5s ease-in-out infinite;"></div>
+</div>`,
+    },
+  ],
 };

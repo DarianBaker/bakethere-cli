@@ -5,6 +5,11 @@ export interface RegistryFile {
   content: string;
 }
 
+export interface HtmlVariant {
+  name: string;   // e.g. "solid (default)", "outline", "sm"
+  html: string;   // HTML snippet (not a full document)
+}
+
 export interface RegistryComponent {
   name: string;
   category: string;
@@ -13,6 +18,7 @@ export interface RegistryComponent {
   componentDeps: string[];
   npmDeps: string[];
   files: RegistryFile[];
+  htmlVariants?: HtmlVariant[];
 }
 
 export interface InfraFile {

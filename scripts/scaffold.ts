@@ -129,6 +129,7 @@ export const ${camel}: RegistryComponent = {
       content: \`${typesContent}\`,
     },
   ],
+  htmlVariants: [], // TODO: add HTML variants, then run: npm run build:html-css
 };
 `;
 }
@@ -334,6 +335,8 @@ async function main(): Promise<void> {
   insertBarrelExport(feBarrelFile, category, name);
   insertSidebarItem(feSidebarFile, category, pascal, name);
   insertRegistryEntry(cliIndexFile, name, camel, category);
+
+  log.info("→ HTML export: add HTML snippets to htmlVariants[] in the new registry file, then run: npm run build:html-css");
 
   outro(`✔ Created 5 files, updated 3
 

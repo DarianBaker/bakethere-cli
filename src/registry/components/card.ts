@@ -69,4 +69,21 @@ export interface CardFooterProps extends HTMLAttributes<HTMLDivElement> {}
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<div class="rounded-[var(--bt-radius-lg)] border border-[var(--bt-border)] bg-[var(--bt-bg-surface)] shadow-[var(--bt-shadow-sm)]">
+  <div class="flex flex-col gap-1.5 p-6">
+    <p class="font-semibold text-[var(--bt-text-primary)]">Card Title</p>
+    <p class="text-sm text-[var(--bt-text-secondary)]">Card description goes here</p>
+  </div>
+  <div class="p-6 pt-0">
+    <p class="text-sm text-[var(--bt-text-secondary)]">This is the card content area.</p>
+  </div>
+  <div class="flex items-center p-6 pt-0">
+    <span class="text-xs text-[var(--bt-text-muted)]">Footer</span>
+  </div>
+</div>`,
+    },
+  ],
 };

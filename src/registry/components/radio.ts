@@ -7,6 +7,12 @@ export const radio: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<div role="radiogroup" class="flex flex-col gap-2">\n  <label class="flex items-center gap-2 cursor-pointer select-none">\n    <input type="radio" name="demo" value="option-1" class="sr-only peer" />\n    <div aria-hidden="true" class="h-4 w-4 rounded-full border-2 flex items-center justify-center transition-colors border-[var(--bt-border)]"></div>\n    <span class="text-sm text-[var(--bt-text-primary)]">Option 1</span>\n  </label>\n  <label class="flex items-center gap-2 cursor-pointer select-none">\n    <input type="radio" name="demo" value="option-2" checked class="sr-only peer" />\n    <div aria-hidden="true" class="h-4 w-4 rounded-full border-2 flex items-center justify-center transition-colors border-[var(--bt-accent)]"><div class="h-2 w-2 rounded-full bg-[var(--bt-accent)]"></div></div>\n    <span class="text-sm text-[var(--bt-text-primary)]">Option 2</span>\n  </label>\n  <label class="flex items-center gap-2 cursor-pointer select-none">\n    <input type="radio" name="demo" value="option-3" class="sr-only peer" />\n    <div aria-hidden="true" class="h-4 w-4 rounded-full border-2 flex items-center justify-center transition-colors border-[var(--bt-border)]"></div>\n    <span class="text-sm text-[var(--bt-text-primary)]">Option 3</span>\n  </label>\n</div>`,
+    },
+  ],
   files: [
     {
       name: "Radio.tsx",

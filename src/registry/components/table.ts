@@ -7,6 +7,34 @@ export const table: RegistryComponent = {
   infraDeps: ["tokens", "globals", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "3 columns, header + 2 rows",
+      html: `<div class="w-full overflow-auto rounded-[var(--bt-radius-md)] border border-[var(--bt-border)]">
+  <table class="w-full caption-bottom text-sm text-[var(--bt-text-primary)]">
+    <thead class="bg-[var(--bt-bg-elevated)] text-[var(--bt-text-secondary)]">
+      <tr class="border-b border-[var(--bt-border)] transition-colors hover:bg-[var(--bt-hover-bg)]">
+        <th scope="col" class="h-10 px-4 text-left align-middle font-semibold text-xs uppercase tracking-wide text-[var(--bt-text-muted)]">Name</th>
+        <th scope="col" class="h-10 px-4 text-left align-middle font-semibold text-xs uppercase tracking-wide text-[var(--bt-text-muted)]">Role</th>
+        <th scope="col" class="h-10 px-4 text-left align-middle font-semibold text-xs uppercase tracking-wide text-[var(--bt-text-muted)]">Status</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-[var(--bt-border)]">
+      <tr class="border-b border-[var(--bt-border)] transition-colors hover:bg-[var(--bt-hover-bg)]">
+        <td class="px-4 py-3 align-middle">Alice Johnson</td>
+        <td class="px-4 py-3 align-middle">Designer</td>
+        <td class="px-4 py-3 align-middle">Active</td>
+      </tr>
+      <tr class="border-b border-[var(--bt-border)] transition-colors hover:bg-[var(--bt-hover-bg)]">
+        <td class="px-4 py-3 align-middle">Bob Smith</td>
+        <td class="px-4 py-3 align-middle">Engineer</td>
+        <td class="px-4 py-3 align-middle">Inactive</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Table.tsx",

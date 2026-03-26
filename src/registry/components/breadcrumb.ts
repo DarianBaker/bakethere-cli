@@ -7,6 +7,24 @@ export const breadcrumb: RegistryComponent = {
   infraDeps: ["tokens", "globals", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "3 items with separators",
+      html: `<nav aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-[var(--bt-text-muted)]">
+    <li>
+      <a href="#" class="transition-colors hover:text-[var(--bt-text-primary)]">Home</a>
+    </li>
+    <li aria-hidden="true" class="text-[var(--bt-text-muted)]">/</li>
+    <li>
+      <a href="#" class="transition-colors hover:text-[var(--bt-text-primary)]">Components</a>
+    </li>
+    <li aria-hidden="true" class="text-[var(--bt-text-muted)]">/</li>
+    <li aria-current="page" class="font-medium text-[var(--bt-text-primary)]">Breadcrumb</li>
+  </ol>
+</nav>`,
+    },
+  ],
   files: [
     {
       name: "Breadcrumb.tsx",

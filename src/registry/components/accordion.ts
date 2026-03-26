@@ -7,6 +7,56 @@ export const accordion: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "collapsed",
+      html: `<div class="divide-y divide-[var(--bt-border)] border border-[var(--bt-border)] rounded-[var(--bt-radius-md)]">
+  <div class="overflow-hidden">
+    <button
+      type="button"
+      aria-expanded="false"
+      class="flex w-full items-center justify-between px-4 py-3 text-sm font-medium text-[var(--bt-text-primary)] hover:bg-[var(--bt-bg-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] focus-visible:ring-inset"
+    >
+      What is BakeThere?
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(0deg); transition: transform 0.2s ease;" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </button>
+    <div style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.2s ease;">
+      <div style="overflow: hidden;">
+        <div class="px-4 pb-3 pt-0 text-sm text-[var(--bt-text-secondary)]">
+          BakeThere is a copy-paste React component library.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
+    },
+    {
+      name: "expanded",
+      html: `<div class="divide-y divide-[var(--bt-border)] border border-[var(--bt-border)] rounded-[var(--bt-radius-md)]">
+  <div class="overflow-hidden">
+    <button
+      type="button"
+      aria-expanded="true"
+      class="flex w-full items-center justify-between px-4 py-3 text-sm font-medium text-[var(--bt-text-primary)] hover:bg-[var(--bt-bg-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] focus-visible:ring-inset"
+    >
+      What is BakeThere?
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg); transition: transform 0.2s ease;" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </button>
+    <div style="display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.2s ease;">
+      <div style="overflow: hidden;">
+        <div class="px-4 pb-3 pt-0 text-sm text-[var(--bt-text-secondary)]">
+          BakeThere is a copy-paste React component library.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Accordion.tsx",

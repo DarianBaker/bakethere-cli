@@ -7,6 +7,12 @@ export const label: RegistryComponent = {
   infraDeps: ["tokens", "globals", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<label class="text-sm font-medium text-[var(--bt-text-primary)] leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Form label</label>`,
+    },
+  ],
   files: [
     {
       name: "Label.tsx",

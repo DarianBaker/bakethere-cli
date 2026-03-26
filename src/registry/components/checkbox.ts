@@ -7,6 +7,20 @@ export const checkbox: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "unchecked",
+      html: `<div role="checkbox" aria-checked="false" tabindex="0" class="inline-flex items-center justify-center rounded-[var(--bt-radius-sm)] border cursor-pointer transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] h-5 w-5 bg-[var(--bt-bg-surface)] border-[var(--bt-border)]"></div>`,
+    },
+    {
+      name: "checked",
+      html: `<div role="checkbox" aria-checked="true" tabindex="0" class="inline-flex items-center justify-center rounded-[var(--bt-radius-sm)] border cursor-pointer transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] h-5 w-5 bg-[var(--bt-accent)] border-[var(--bt-accent)]"><svg class="text-[var(--bt-text-inverse)] h-3 w-3" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
+    },
+    {
+      name: "disabled",
+      html: `<div role="checkbox" aria-checked="false" aria-disabled="true" tabindex="-1" class="inline-flex items-center justify-center rounded-[var(--bt-radius-sm)] border cursor-pointer transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] h-5 w-5 bg-[var(--bt-bg-surface)] border-[var(--bt-border)] opacity-[var(--bt-disabled-opacity)] pointer-events-none"></div>`,
+    },
+  ],
   files: [
     {
       name: "Checkbox.tsx",

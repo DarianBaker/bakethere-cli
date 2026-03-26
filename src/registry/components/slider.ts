@@ -7,6 +7,36 @@ export const slider: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "default (25%)",
+      html: `<div class="w-full">
+  <input
+    type="range"
+    min="0"
+    max="100"
+    step="1"
+    value="25"
+    style="--bt-slider-value: 25%"
+    class="bt-slider"
+  />
+</div>`,
+    },
+    {
+      name: "default (75%)",
+      html: `<div class="w-full">
+  <input
+    type="range"
+    min="0"
+    max="100"
+    step="1"
+    value="75"
+    style="--bt-slider-value: 75%"
+    class="bt-slider"
+  />
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Slider.tsx",

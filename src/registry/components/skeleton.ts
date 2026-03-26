@@ -48,4 +48,14 @@ export interface SkeletonProps {
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "text line",
+      html: `<div class="h-4 w-full rounded-full" style="background: linear-gradient(90deg, var(--bt-skeleton-base) 25%, var(--bt-skeleton-highlight) 50%, var(--bt-skeleton-base) 75%); background-size: 200% 100%; animation: bt-shimmer 1.5s ease-in-out infinite;"></div>`,
+    },
+    {
+      name: "avatar circle",
+      html: `<div class="rounded-full" style="width: 40px; height: 40px; background: linear-gradient(90deg, var(--bt-skeleton-base) 25%, var(--bt-skeleton-highlight) 50%, var(--bt-skeleton-base) 75%); background-size: 200% 100%; animation: bt-shimmer 1.5s ease-in-out infinite;"></div>`,
+    },
+  ],
 };

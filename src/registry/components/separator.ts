@@ -56,4 +56,14 @@ export interface SeparatorProps extends HTMLAttributes<HTMLElement> {
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "horizontal",
+      html: `<hr role="separator" class="border-0 border-t border-[var(--bt-border)] w-full" />`,
+    },
+    {
+      name: "vertical",
+      html: `<div style="display: inline-flex; height: 2rem; align-items: stretch;"><div role="separator" aria-orientation="vertical" class="inline-block w-px self-stretch bg-[var(--bt-border)]"></div></div>`,
+    },
+  ],
 };

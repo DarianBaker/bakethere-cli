@@ -66,4 +66,26 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<span class="inline-flex items-center font-medium border rounded-[var(--bt-radius-full)] bg-[var(--bt-accent-muted)] text-[var(--bt-accent)] border-transparent px-2 py-0.5 text-xs">Badge</span>`,
+    },
+    {
+      name: "secondary",
+      html: `<span class="inline-flex items-center font-medium border rounded-[var(--bt-radius-full)] bg-[var(--bt-bg-muted)] text-[var(--bt-text-secondary)] border-transparent px-2 py-0.5 text-xs">Badge</span>`,
+    },
+    {
+      name: "destructive",
+      html: `<span class="inline-flex items-center font-medium border rounded-[var(--bt-radius-full)] bg-[var(--bt-destructive-bg)] text-[var(--bt-destructive)] border-transparent px-2 py-0.5 text-xs">Destructive</span>`,
+    },
+    {
+      name: "outline",
+      html: `<span class="inline-flex items-center font-medium border rounded-[var(--bt-radius-full)] bg-transparent text-[var(--bt-text-primary)] border-[var(--bt-border)] px-2 py-0.5 text-xs">Outline</span>`,
+    },
+    {
+      name: "size: md",
+      html: `<span class="inline-flex items-center font-medium border rounded-[var(--bt-radius-full)] bg-[var(--bt-accent-muted)] text-[var(--bt-accent)] border-transparent px-2.5 py-0.5 text-sm">Medium</span>`,
+    },
+  ],
 };

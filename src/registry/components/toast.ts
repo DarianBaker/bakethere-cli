@@ -7,6 +7,56 @@ export const toast: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<div
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+  class="relative flex flex-col gap-1 rounded-[var(--bt-radius-md)] border p-4 text-[var(--bt-text-primary)] shadow-[var(--bt-shadow-lg)] cursor-pointer select-none border-[var(--bt-border)] bg-[var(--bt-bg-elevated)]"
+>
+  <p class="text-sm font-semibold">Heads up!</p>
+  <p class="text-sm opacity-90">This is a default notification.</p>
+</div>`,
+    },
+    {
+      name: "success",
+      html: `<div
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+  class="relative flex flex-col gap-1 rounded-[var(--bt-radius-md)] border p-4 text-[var(--bt-text-primary)] shadow-[var(--bt-shadow-lg)] cursor-pointer select-none border-[var(--bt-success)] bg-[var(--bt-bg-elevated)] text-[var(--bt-success)]"
+>
+  <p class="text-sm font-semibold">Success!</p>
+  <p class="text-sm opacity-90">Your changes have been saved.</p>
+</div>`,
+    },
+    {
+      name: "destructive",
+      html: `<div
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+  class="relative flex flex-col gap-1 rounded-[var(--bt-radius-md)] border p-4 text-[var(--bt-text-primary)] shadow-[var(--bt-shadow-lg)] cursor-pointer select-none border-[var(--bt-destructive)] bg-[var(--bt-destructive-bg)] text-[var(--bt-destructive)]"
+>
+  <p class="text-sm font-semibold">Error</p>
+  <p class="text-sm opacity-90">Something went wrong. Please try again.</p>
+</div>`,
+    },
+    {
+      name: "warning",
+      html: `<div
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+  class="relative flex flex-col gap-1 rounded-[var(--bt-radius-md)] border p-4 text-[var(--bt-text-primary)] shadow-[var(--bt-shadow-lg)] cursor-pointer select-none border-[var(--bt-warning)] bg-[var(--bt-bg-elevated)] text-[var(--bt-warning)]"
+>
+  <p class="text-sm font-semibold">Warning</p>
+  <p class="text-sm opacity-90">Please review your input before continuing.</p>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Toast.tsx",
