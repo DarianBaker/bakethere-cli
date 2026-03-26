@@ -7,6 +7,40 @@ export const text: RegistryComponent = {
   infraDeps: ["tokens", "globals", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "h1",
+      html: `<h1 class="text-[var(--bt-text-primary)]" style="font-size: clamp(1.875rem, 3vw + 1rem, 3rem); font-weight: 700; line-height: 1.2;">Heading 1</h1>`,
+    },
+    {
+      name: "h2",
+      html: `<h2 class="text-[var(--bt-text-primary)]" style="font-size: clamp(1.5rem, 2vw + 1rem, 2.25rem); font-weight: 600; line-height: 1.25;">Heading 2</h2>`,
+    },
+    {
+      name: "h3",
+      html: `<h3 class="text-[var(--bt-text-primary)]" style="font-size: clamp(1.25rem, 1.5vw + 0.75rem, 1.875rem); font-weight: 600; line-height: 1.3;">Heading 3</h3>`,
+    },
+    {
+      name: "body",
+      html: `<p class="text-[var(--bt-text-primary)]" style="font-size: 1rem; font-weight: 400; line-height: 1.6;">Body text — the quick brown fox jumps over the lazy dog.</p>`,
+    },
+    {
+      name: "body-sm",
+      html: `<p class="text-[var(--bt-text-primary)]" style="font-size: 0.875rem; font-weight: 400; line-height: 1.6;">Small body text — the quick brown fox jumps over the lazy dog.</p>`,
+    },
+    {
+      name: "caption",
+      html: `<span class="text-[var(--bt-text-primary)]" style="font-size: 0.75rem; font-weight: 400; line-height: 1.5;">Caption text</span>`,
+    },
+    {
+      name: "overline",
+      html: `<span class="text-[var(--bt-text-primary)]" style="font-size: 0.6875rem; font-weight: 600; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.1em;">Overline label</span>`,
+    },
+    {
+      name: "code",
+      html: `<code class="text-[var(--bt-text-primary)]" style="font-size: 0.875rem; font-weight: 400; line-height: 1.5; font-family: var(--font-geist-mono), ui-monospace, monospace;">const greeting = 'hello';</code>`,
+    },
+  ],
   files: [
     {
       name: "Text.tsx",

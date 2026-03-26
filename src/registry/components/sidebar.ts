@@ -7,6 +7,60 @@ export const sidebar: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "trigger",
+      html: `<button
+  type="button"
+  class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)]"
+>
+  Open Sidebar
+</button>`,
+    },
+    {
+      name: "open",
+      html: `<button
+  type="button"
+  onclick="document.getElementById('demo-sidebar-panel').style.transform='translateX(0)'; document.getElementById('demo-sidebar-backdrop').style.opacity='1'; document.getElementById('demo-sidebar-backdrop').style.pointerEvents='auto';"
+  class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)]"
+>
+  Open Sidebar
+</button>
+
+<div
+  id="demo-sidebar-backdrop"
+  aria-hidden="true"
+  onclick="document.getElementById('demo-sidebar-panel').style.transform='translateX(-100%)'; this.style.opacity='0'; this.style.pointerEvents='none';"
+  style="position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,0.5); opacity: 1; pointer-events: auto; transition: opacity 0.25s ease; will-change: opacity;"
+></div>
+
+<div
+  id="demo-sidebar-panel"
+  role="dialog"
+  aria-modal="true"
+  style="position: fixed; top: 0; bottom: 0; left: 0; width: 288px; max-width: 90vw; z-index: 50; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform;"
+  class="flex flex-col bg-[var(--bt-bg-surface)] border-r border-[var(--bt-border)] shadow-[var(--bt-shadow-lg)]"
+>
+  <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--bt-border)] shrink-0">
+    <span class="text-sm font-semibold text-[var(--bt-text-primary)]">Navigation</span>
+    <button
+      type="button"
+      aria-label="Close sidebar"
+      onclick="document.getElementById('demo-sidebar-panel').style.transform='translateX(-100%)'; document.getElementById('demo-sidebar-backdrop').style.opacity='0'; document.getElementById('demo-sidebar-backdrop').style.pointerEvents='none';"
+      class="inline-flex items-center justify-center rounded-[var(--bt-radius-sm)] w-8 h-8 text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)] hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)]"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+  <div class="flex-1 overflow-y-auto px-4 py-3">
+    <p class="text-sm text-[var(--bt-text-secondary)]">Sidebar content goes here.</p>
+  </div>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Sidebar.tsx",

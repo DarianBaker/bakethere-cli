@@ -7,6 +7,28 @@ export const header: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "bordered with brand, nav, and actions",
+      html: `<header class="w-full z-30 relative bg-[var(--bt-bg-base)] border-b border-[var(--bt-border)]">
+  <div class="flex items-center h-14 px-4 gap-4">
+    <div class="flex items-center gap-2 shrink-0">
+      <span class="text-sm font-semibold text-[var(--bt-text-primary)]">BakeThere</span>
+    </div>
+    <nav class="flex-1 flex items-center gap-1">
+      <a href="#" class="inline-flex items-center px-3 py-1.5 text-sm text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)] transition-colors rounded-[var(--bt-radius-sm)] hover:bg-[var(--bt-hover-bg)]">Docs</a>
+      <a href="#" class="inline-flex items-center px-3 py-1.5 text-sm text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)] transition-colors rounded-[var(--bt-radius-sm)] hover:bg-[var(--bt-hover-bg)]">Components</a>
+      <a href="#" class="inline-flex items-center px-3 py-1.5 text-sm text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)] transition-colors rounded-[var(--bt-radius-sm)] hover:bg-[var(--bt-hover-bg)]">Blog</a>
+    </nav>
+    <div class="flex items-center gap-2 ml-auto shrink-0">
+      <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)]">
+        Get Started
+      </button>
+    </div>
+  </div>
+</header>`,
+    },
+  ],
   files: [
     {
       name: "Header.tsx",

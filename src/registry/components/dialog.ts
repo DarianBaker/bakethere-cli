@@ -7,6 +7,47 @@ export const dialog: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "with trigger and open dialog",
+      html: `<button
+  onclick="document.getElementById('demo-dialog').showModal()"
+  type="button"
+  class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none"
+>
+  Open Dialog
+</button>
+
+<dialog
+  id="demo-dialog"
+  aria-modal="true"
+  open
+  class="rounded-[var(--bt-radius-lg)] border border-[var(--bt-border)] bg-[var(--bt-bg-elevated)] text-[var(--bt-text-primary)] shadow-[var(--bt-shadow-lg)] p-0 max-w-lg w-full open:flex open:flex-col"
+>
+  <div class="flex flex-col p-6 gap-4">
+    <div class="flex flex-col gap-1.5">
+      <h2 class="text-lg font-semibold text-[var(--bt-text-primary)]">Dialog Title</h2>
+      <p class="text-sm text-[var(--bt-text-muted)]">Dialog content goes here.</p>
+    </div>
+    <div class="flex items-center justify-end gap-3 pt-2">
+      <button
+        onclick="document.getElementById('demo-dialog').close()"
+        type="button"
+        class="inline-flex items-center justify-center rounded-[var(--bt-radius-md)] text-sm font-medium transition-colors text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)]"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  document.getElementById('demo-dialog').addEventListener('click', function(e) {
+    if (e.target === this) this.close();
+  });
+</script>`,
+    },
+  ],
   files: [
     {
       name: "Dialog.tsx",

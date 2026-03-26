@@ -7,6 +7,20 @@ export const input: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<div class="flex flex-col gap-1.5 w-full">\n  <label for="input-default" class="text-sm font-medium text-[var(--bt-text-primary)]">Label</label>\n  <div class="relative flex items-center">\n    <input id="input-default" type="text" class="w-full rounded-[var(--bt-radius-md)] border bg-[var(--bt-bg-surface)] text-[var(--bt-text-primary)] placeholder:text-[var(--bt-text-muted)] px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:bg-[var(--bt-bg-muted)] disabled:text-[var(--bt-text-muted)] disabled:border-[var(--bt-border-muted)] disabled:pointer-events-none disabled:cursor-not-allowed border-[var(--bt-border)] focus-visible:border-[var(--bt-border-focus)]" />\n  </div>\n</div>`,
+    },
+    {
+      name: "with placeholder",
+      html: `<div class="flex flex-col gap-1.5 w-full">\n  <label for="input-placeholder" class="text-sm font-medium text-[var(--bt-text-primary)]">Email</label>\n  <div class="relative flex items-center">\n    <input id="input-placeholder" type="email" placeholder="you@example.com" class="w-full rounded-[var(--bt-radius-md)] border bg-[var(--bt-bg-surface)] text-[var(--bt-text-primary)] placeholder:text-[var(--bt-text-muted)] px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:bg-[var(--bt-bg-muted)] disabled:text-[var(--bt-text-muted)] disabled:border-[var(--bt-border-muted)] disabled:pointer-events-none disabled:cursor-not-allowed border-[var(--bt-border)] focus-visible:border-[var(--bt-border-focus)]" />\n  </div>\n</div>`,
+    },
+    {
+      name: "disabled",
+      html: `<div class="flex flex-col gap-1.5 w-full">\n  <label for="input-disabled" class="text-sm font-medium text-[var(--bt-text-primary)]">Label</label>\n  <div class="relative flex items-center">\n    <input id="input-disabled" type="text" disabled value="Disabled value" class="w-full rounded-[var(--bt-radius-md)] border bg-[var(--bt-bg-surface)] text-[var(--bt-text-primary)] placeholder:text-[var(--bt-text-muted)] px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:bg-[var(--bt-bg-muted)] disabled:text-[var(--bt-text-muted)] disabled:border-[var(--bt-border-muted)] disabled:pointer-events-none disabled:cursor-not-allowed border-[var(--bt-border)] focus-visible:border-[var(--bt-border-focus)]" />\n  </div>\n</div>`,
+    },
+  ],
   files: [
     {
       name: "Input.tsx",

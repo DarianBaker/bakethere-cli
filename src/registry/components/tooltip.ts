@@ -7,6 +7,30 @@ export const tooltip: RegistryComponent = {
   infraDeps: ["tokens", "globals", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "top (default)",
+      html: `<div class="bt-tooltip-wrapper relative inline-block">
+  <button type="button" class="inline-flex items-center px-3 py-1.5 text-sm border border-[var(--bt-border)] rounded-[var(--bt-radius-md)] bg-[var(--bt-bg-base)] text-[var(--bt-text-primary)]">
+    Hover me
+  </button>
+  <div data-bt-tooltip="" data-side="top" role="tooltip">
+    Tooltip content
+  </div>
+</div>`,
+    },
+    {
+      name: "bottom",
+      html: `<div class="bt-tooltip-wrapper relative inline-block">
+  <button type="button" class="inline-flex items-center px-3 py-1.5 text-sm border border-[var(--bt-border)] rounded-[var(--bt-radius-md)] bg-[var(--bt-bg-base)] text-[var(--bt-text-primary)]">
+    Hover me
+  </button>
+  <div data-bt-tooltip="" data-side="bottom" role="tooltip">
+    Tooltip below
+  </div>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Tooltip.tsx",

@@ -66,4 +66,29 @@ export interface StatProps {
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<div class="flex flex-col gap-1">
+  <p class="text-sm font-medium text-[var(--bt-text-muted)]">Total Revenue</p>
+  <p class="text-3xl font-bold text-[var(--bt-text-primary)]">$12,480</p>
+</div>`,
+    },
+    {
+      name: "trend: up",
+      html: `<div class="flex flex-col gap-1">
+  <p class="text-sm font-medium text-[var(--bt-text-muted)]">Total Revenue</p>
+  <p class="text-3xl font-bold text-[var(--bt-text-primary)]">$12,480</p>
+  <p class="text-sm font-medium" style="color: var(--bt-success)">+12.5% from last month</p>
+</div>`,
+    },
+    {
+      name: "trend: down",
+      html: `<div class="flex flex-col gap-1">
+  <p class="text-sm font-medium text-[var(--bt-text-muted)]">Churn Rate</p>
+  <p class="text-3xl font-bold text-[var(--bt-text-primary)]">3.2%</p>
+  <p class="text-sm font-medium" style="color: var(--bt-destructive)">-0.4% from last month</p>
+</div>`,
+    },
+  ],
 };

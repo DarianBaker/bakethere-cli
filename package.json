@@ -1,6 +1,6 @@
 {
   "name": "bakethere",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Add BakeThere components to your project",
   "bin": {
     "bakethere": "./dist/cli.js"
@@ -11,18 +11,27 @@
   "scripts": {
     "dev": "tsx src/cli.ts",
     "build": "tsup",
+    "build:html-css": "tsx scripts/build-html-css.ts",
     "test": "vitest run",
     "prepublishOnly": "npm run build",
     "scaffold": "tsx scripts/scaffold.ts"
   },
-  "keywords": ["bakethere", "components", "cli", "react", "ui"],
+  "keywords": [
+    "bakethere",
+    "components",
+    "cli",
+    "react",
+    "ui"
+  ],
   "license": "MIT",
   "dependencies": {
     "@clack/prompts": "^0.9.1",
     "commander": "^12.1.0"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
     "@types/node": "^20",
+    "tailwindcss": "^4.0.0",
     "tsup": "^8.4.0",
     "tsx": "^4.19.3",
     "typescript": "^5",

@@ -2,6 +2,7 @@ import { program } from "commander";
 import { listCommand } from "./commands/list";
 import { initCommand } from "./commands/init";
 import { addCommand } from "./commands/add";
+import { exportCommand } from "./commands/export";
 
 program
   .name("bakethere")
@@ -11,5 +12,6 @@ program
 program.addCommand(listCommand);
 program.addCommand(initCommand);
 program.addCommand(addCommand);
+program.addCommand(exportCommand);
 
 program.parse();

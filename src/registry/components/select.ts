@@ -7,6 +7,53 @@ export const select: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "closed (trigger)",
+      html: `<button
+  type="button"
+  aria-haspopup="listbox"
+  aria-expanded="false"
+  class="h-10 px-3 text-sm border border-[var(--bt-border)] rounded-[var(--bt-radius-md)] bg-[var(--bt-bg-base)] text-[var(--bt-text-primary)] inline-flex items-center justify-between gap-2 min-w-[120px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+>
+  <span class="truncate text-[var(--bt-text-muted)]">Select...</span>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-[var(--bt-text-muted)] transition-transform duration-200">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+</button>`,
+    },
+    {
+      name: "open (panel visible)",
+      html: `<div style="position: relative; display: inline-block;">
+  <button
+    type="button"
+    aria-haspopup="listbox"
+    aria-expanded="true"
+    class="h-10 px-3 text-sm border border-[var(--bt-border)] rounded-[var(--bt-radius-md)] bg-[var(--bt-bg-base)] text-[var(--bt-text-primary)] inline-flex items-center justify-between gap-2 min-w-[120px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+  >
+    <span class="truncate text-[var(--bt-text-muted)]">Select...</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-[var(--bt-text-muted)] transition-transform duration-200 rotate-180">
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  </button>
+  <div
+    role="listbox"
+    style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; z-index: 60;"
+    class="bg-[var(--bt-bg-surface)] border border-[var(--bt-border)] shadow-[var(--bt-shadow-md)] rounded-[var(--bt-radius-md)] py-1 max-h-[300px] overflow-y-auto"
+  >
+    <div role="option" aria-selected="false" tabindex="-1" class="px-3 py-2 text-sm cursor-pointer flex items-center justify-between text-[var(--bt-text-primary)]">
+      <span>Apple</span>
+    </div>
+    <div role="option" aria-selected="false" tabindex="-1" class="px-3 py-2 text-sm cursor-pointer flex items-center justify-between text-[var(--bt-text-primary)] bg-[var(--bt-hover-bg)]">
+      <span>Banana</span>
+    </div>
+    <div role="option" aria-selected="false" tabindex="-1" class="px-3 py-2 text-sm cursor-pointer flex items-center justify-between text-[var(--bt-text-primary)]">
+      <span>Cherry</span>
+    </div>
+  </div>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Select.tsx",

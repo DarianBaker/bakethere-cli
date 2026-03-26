@@ -7,6 +7,43 @@ export const tabs: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "line variant",
+      html: `<div class="flex flex-col gap-4">
+  <div role="tablist" aria-orientation="horizontal" class="flex items-center border-b border-[var(--bt-border)] gap-0">
+    <button role="tab" type="button" aria-selected="true" aria-controls="tabpanel-overview" id="tab-overview" tabindex="0" class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none border-b-2 rounded-none -mb-px border-[var(--bt-accent)] text-[var(--bt-accent)]">
+      Overview
+    </button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tabpanel-settings" id="tab-settings" tabindex="-1" class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none border-b-2 rounded-none -mb-px border-transparent text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)]">
+      Settings
+    </button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tabpanel-billing" id="tab-billing" tabindex="-1" class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none border-b-2 rounded-none -mb-px border-transparent text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)]">
+      Billing
+    </button>
+  </div>
+  <div role="tabpanel" id="tabpanel-overview" aria-labelledby="tab-overview" tabindex="0" class="focus-visible:outline-none">
+    <p class="text-sm text-[var(--bt-text-primary)]">Overview content here.</p>
+  </div>
+</div>`,
+    },
+    {
+      name: "pill variant",
+      html: `<div class="flex flex-col gap-4">
+  <div role="tablist" aria-orientation="horizontal" class="flex items-center gap-1 bg-[var(--bt-bg-muted)] p-1 rounded-[var(--bt-radius-md)]">
+    <button role="tab" type="button" aria-selected="true" aria-controls="tabpanel-all" id="tab-all" tabindex="0" class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none rounded-[var(--bt-radius-sm)] bg-[var(--bt-bg-elevated)] text-[var(--bt-text-primary)] shadow-[var(--bt-shadow-sm)]">
+      All
+    </button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tabpanel-active" id="tab-active" tabindex="-1" class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none rounded-[var(--bt-radius-sm)] text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)]">
+      Active
+    </button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tabpanel-archived" id="tab-archived" tabindex="-1" class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] disabled:opacity-[var(--bt-disabled-opacity)] disabled:pointer-events-none rounded-[var(--bt-radius-sm)] text-[var(--bt-text-muted)] hover:text-[var(--bt-text-primary)]">
+      Archived
+    </button>
+  </div>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Tabs.tsx",

@@ -65,4 +65,19 @@ export interface EmptyProps {
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<div class="flex flex-col items-center justify-center gap-3 max-w-xs mx-auto text-center py-12">
+  <div class="text-[var(--bt-text-muted)]">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7" />
+      <path d="M2 13h4l2 3h8l2-3h4" />
+    </svg>
+  </div>
+  <h3 class="text-base font-semibold text-[var(--bt-text-primary)]">Nothing here yet</h3>
+  <p class="text-sm text-[var(--bt-text-muted)]">Add your first item to get started.</p>
+</div>`,
+    },
+  ],
 };

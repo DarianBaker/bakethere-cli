@@ -7,6 +7,39 @@ export const popover: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "closed (trigger)",
+      html: `<button
+  type="button"
+  aria-expanded="false"
+  aria-haspopup="dialog"
+  class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)]"
+>
+  Open Popover
+</button>`,
+    },
+    {
+      name: "open (panel visible)",
+      html: `<div style="position: relative; display: inline-block;">
+  <button
+    type="button"
+    aria-expanded="true"
+    aria-haspopup="dialog"
+    class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-[var(--bt-radius-md)] border border-[var(--bt-border)] text-[var(--bt-text-primary)] bg-transparent hover:bg-[var(--bt-hover-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)]"
+  >
+    Open Popover
+  </button>
+  <div
+    role="dialog"
+    style="position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 60;"
+    class="bg-[var(--bt-bg-surface)] border border-[var(--bt-border)] shadow-[var(--bt-shadow-md)] rounded-[var(--bt-radius-md)] p-3"
+  >
+    <p class="text-sm text-[var(--bt-text-primary)]">Popover content goes here.</p>
+  </div>
+</div>`,
+    },
+  ],
   files: [
     {
       name: "Popover.tsx",

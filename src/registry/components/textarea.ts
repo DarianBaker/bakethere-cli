@@ -7,6 +7,16 @@ export const textarea: RegistryComponent = {
   infraDeps: ["tokens", "globals", "provider", "utils"],
   componentDeps: [],
   npmDeps: [],
+  htmlVariants: [
+    {
+      name: "default",
+      html: `<div class="w-full"><textarea rows="3" class="w-full rounded-[var(--bt-radius-md)] border bg-[var(--bt-bg-surface)] text-[var(--bt-text-primary)] placeholder:text-[var(--bt-text-muted)] px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] focus-visible:border-[var(--bt-border-focus)] border-[var(--bt-border)] disabled:bg-[var(--bt-bg-muted)] disabled:text-[var(--bt-text-muted)] disabled:border-[var(--bt-border-muted)] disabled:pointer-events-none disabled:cursor-not-allowed resize-y" placeholder="Enter text..."></textarea></div>`,
+    },
+    {
+      name: "disabled",
+      html: `<div class="w-full"><textarea rows="3" disabled class="w-full rounded-[var(--bt-radius-md)] border bg-[var(--bt-bg-surface)] text-[var(--bt-text-primary)] placeholder:text-[var(--bt-text-muted)] px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bt-ring)] focus-visible:border-[var(--bt-border-focus)] border-[var(--bt-border)] disabled:bg-[var(--bt-bg-muted)] disabled:text-[var(--bt-text-muted)] disabled:border-[var(--bt-border-muted)] disabled:pointer-events-none disabled:cursor-not-allowed resize-y">Disabled content</textarea></div>`,
+    },
+  ],
   files: [
     {
       name: "Textarea.tsx",

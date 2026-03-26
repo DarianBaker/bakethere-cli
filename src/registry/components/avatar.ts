@@ -95,4 +95,30 @@ export interface AvatarFallbackProps extends HTMLAttributes<HTMLDivElement> {}
 `,
     },
   ],
+  htmlVariants: [
+    {
+      name: "size: sm",
+      html: `<div class="relative inline-flex items-center justify-center rounded-full overflow-hidden bg-[var(--bt-bg-muted)] text-[var(--bt-text-secondary)] h-6 w-6 text-xs">
+  <div aria-hidden="true" class="absolute inset-0 flex items-center justify-center font-medium text-[var(--bt-text-secondary)]">AB</div>
+</div>`,
+    },
+    {
+      name: "size: md",
+      html: `<div class="relative inline-flex items-center justify-center rounded-full overflow-hidden bg-[var(--bt-bg-muted)] text-[var(--bt-text-secondary)] h-10 w-10 text-sm">
+  <div aria-hidden="true" class="absolute inset-0 flex items-center justify-center font-medium text-[var(--bt-text-secondary)]">AB</div>
+</div>`,
+    },
+    {
+      name: "size: lg",
+      html: `<div class="relative inline-flex items-center justify-center rounded-full overflow-hidden bg-[var(--bt-bg-muted)] text-[var(--bt-text-secondary)] h-14 w-14 text-base">
+  <div aria-hidden="true" class="absolute inset-0 flex items-center justify-center font-medium text-[var(--bt-text-secondary)]">AB</div>
+</div>`,
+    },
+    {
+      name: "image",
+      html: `<div class="relative inline-flex items-center justify-center rounded-full overflow-hidden bg-[var(--bt-bg-muted)] text-[var(--bt-text-secondary)] h-10 w-10 text-sm">
+  <img src="https://i.pravatar.cc/40" alt="User avatar" class="h-full w-full object-cover" />
+</div>`,
+    },
+  ],
 };

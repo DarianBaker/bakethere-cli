@@ -24,6 +24,24 @@ Options:
 - `--path <dir>` — write component files to this directory instead of the configured one
 - `--yes` / `-y` — skip prompts, use defaults
 
+### `npx bakethere export [components...]`
+
+Export one or more components as plain HTML + a standalone CSS file — **no React, no Tailwind required** to use the output.
+
+```sh
+npx bakethere export button badge
+npx bakethere export --all
+npx bakethere export button --output ./my-html
+```
+
+Each component gets its own `{name}.html` file (full document with all variants) plus a shared `styles.css` that includes all three themes and the resolved utility classes. Open the HTML files directly in a browser — no build step needed.
+
+Options:
+- `--all` / `-a` — export all 31 components
+- `--output <dir>` / `-o` — output directory (default: `./bakethere-html`)
+- `--overwrite` — overwrite existing files without prompting
+- `--yes` / `-y` — skip interactive prompts
+
 ### `npx bakethere list`
 
 Show all available components grouped by category.
