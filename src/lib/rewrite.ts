@@ -8,6 +8,8 @@ interface RewriteConfig {
  *
  * Rules (applied in order):
  * 1. ../../provider or ../provider → {componentsAlias}/BakeThereProvider
+ * 1.5. ../../types or ../types → {componentsAlias}/BakeThereProvider
+ *      (BtTheme + BtBaseProps are inlined in BakeThereProvider, not a separate types file)
  * 2. @/lib/utils → {aliases.utils}
  * 3. Any remaining ../../<anything> or ../<anything> → {componentsAlias}/<lastSegmentPascalCase>
  * 4. Same-directory imports (./...) are left unchanged.
@@ -22,6 +24,17 @@ export function rewriteImports(source: string, config: RewriteConfig): string {
   );
   result = result.replace(
     /from\s+"\.\.\/provider"|from\s+'\.\.\/provider'/g,
+    `from "${componentsAlias}/BakeThereProvider"`
+  );
+
+  // Rule 1.5: ../../types or ../types → componentsAlias/BakeThereProvider
+  // BtTheme + BtBaseProps are inlined in BakeThereProvider, not a separate types file
+  result = result.replace(
+    /from\s+"\.\.\/\.\.\/types"|from\s+'\.\.\/\.\.\/types'/g,
+    `from "${componentsAlias}/BakeThereProvider"`
+  );
+  result = result.replace(
+    /from\s+"\.\.\/types"|from\s+'\.\.\/types'/g,
     `from "${componentsAlias}/BakeThereProvider"`
   );
 
